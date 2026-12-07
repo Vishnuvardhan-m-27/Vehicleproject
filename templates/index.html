@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Spare Parts Store</title>
+
+```
+<style>
+    *{
+        box-sizing:border-box;
+    }
+
+    body{
+        font-family:Arial, sans-serif;
+        margin:0;
+        background:#f4f6f9;
+    }
+
+    /* NAVBAR */
+    .navbar{
+        background:#0d47a1;
+        color:white;
+        padding:15px 25px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    .logo{
+        font-size:24px;
+        font-weight:bold;
+    }
+
+    .nav-right{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    .nav-btn{
+        background:white;
+        color:#0d47a1;
+        padding:8px 14px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    /* CONTAINER */
+    .container{
+        max-width:1400px;
+        margin:auto;
+        padding:25px;
+    }
+
+    /* WELCOME */
+    .welcome{
+        background:white;
+        padding:20px;
+        border-radius:15px;
+        margin-bottom:25px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    /* CATEGORY BUTTONS */
+    .categories{
+        display:flex;
+        gap:12px;
+        flex-wrap:wrap;
+        margin-bottom:25px;
+    }
+
+    .category-btn{
+        padding:12px 18px;
+        border-radius:25px;
+        text-decoration:none;
+        font-weight:bold;
+        transition:0.2s;
+    }
+
+    .category-btn:hover{
+        transform:translateY(-2px);
+    }
+
+    .brake{ background:#fee2e2; color:#991b1b; }
+    .engine{ background:#dbeafe; color:#1e3a8a; }
+    .filter{ background:#dcfce7; color:#166534; }
+    .light{ background:#fef3c7; color:#92400e; }
+    .electrical{ background:#ede9fe; color:#5b21b6; }
+    .cooling{ background:#cffafe; color:#155e75; }
+
+    /* SEARCH */
+    .search-box{
+        margin-bottom:25px;
+    }
+
+    .search-box form{
+        display:flex;
+        gap:10px;
+    }
+
+    .search-box input{
+        flex:1;
+        padding:14px;
+        border:2px solid #cbd5e1;
+        border-radius:10px;
+        font-size:16px;
+    }
+
+    .search-box button{
+        background:#0d47a1;
+        color:white;
+        border:none;
+        padding:14px 24px;
+        border-radius:10px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    .search-box button:hover{
+        background:#1565c0;
+    }
+
+    /* AI BOX */
+    .ai-box{
+        background:#ffedd5;
+        border:3px solid #ea580c;
+        border-radius:18px;
+        padding:22px;
+        margin-bottom:28px;
+    }
+
+    .ai-title{
+        color:#9a3412;
+        margin-top:0;
+    }
+
+    .ai-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+        gap:15px;
+    }
+
+    .ai-card{
+        background:white;
+        border-radius:12px;
+        padding:12px;
+        text-align:center;
+        box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .ai-card img{
+        width:100%;
+        height:120px;
+        object-fit:cover;
+        border-radius:10px;
+    }
+
+    .ai-price{
+        color:#16a34a;
+        font-weight:bold;
+        font-size:18px;
+    }
+
+    /* PRODUCTS */
+    .products{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+        gap:20px;
+    }
+
+    .card{
+        background:white;
+        border-radius:15px;
+        overflow:hidden;
+        box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        transition:0.2s;
+    }
+
+    .card:hover{
+        transform:translateY(-4px);
+    }
+
+    .card img{
+        width:100%;
+        height:190px;
+        object-fit:cover;
+    }
+
+    .card-content{
+        padding:18px;
+    }
+
+    .category-tag{
+        display:inline-block;
+        background:#e5e7eb;
+        color:#374151;
+        padding:4px 10px;
+        border-radius:12px;
+        font-size:12px;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
+
+    .card h3{
+        margin:0 0 10px 0;
+        color:#111827;
+    }
+
+    .card p{
+        color:#6b7280;
+        min-height:40px;
+    }
+
+    .price{
+        color:#16a34a;
+        font-size:24px;
+        font-weight:bold;
+        margin:15px 0;
+    }
+
+    .add-btn{
+        display:block;
+        width:100%;
+        background:#0d47a1;
+        color:white;
+        text-align:center;
+        padding:12px;
+        border-radius:10px;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    .add-btn:hover{
+        background:#1565c0;
+    }
+
+    .empty{
+        background:white;
+        padding:50px;
+        border-radius:15px;
+        text-align:center;
+        color:#6b7280;
+    }
+
+    @media (max-width:768px){
+
+        .navbar{
+            flex-direction:column;
+            text-align:center;
+        }
+
+        .search-box form{
+            flex-direction:column;
+        }
+
+        .categories{
+            justify-content:center;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">🚗 Vehicle Spare Parts Store</div>
+
+    <div class="nav-right">
+
+        <span>👋 {{ session.username }}</span>
+
+        <a href="{{ url_for('cart') }}" class="nav-btn">
+            🛒 Cart ({{ cart_count }})
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="welcome">
+
+        <h2>Welcome, {{ session.username }}!</h2>
+
+        <p>Browse compatible vehicle spare parts with category filtering, smart search, and AI-based recommendations.</p>
+
+    </div>
+
+    <!-- CATEGORY BUTTONS -->
+    <div class="categories">
+
+        <a href="{{ url_for('home') }}" class="category-btn engine">🏠 All</a>
+
+        <a href="{{ url_for('search') }}?q=Brake" class="category-btn brake">
+            🛑 Brake System
+        </a>
+
+        <a href="{{ url_for('search') }}?q=Oil" class="category-btn engine">
+            🛢️ Engine & Oil
+        </a>
+
+        <a href="{{ url_for('search') }}?q=Filter" class="category-btn filter">
+            🌬️ Filters
+        </a>
+
+        <a href="{{ url_for('search') }}?q=Light" class="category-btn light">
+            💡 Lighting
+        </a>
+
+        <a href="{{ url_for('search') }}?q=Battery" class="category-btn electrical">
+            🔋 Electrical
+        </a>
+
+        <a href="{{ url_for('search') }}?q=Radiator" class="category-btn cooling">
+            ❄️ Cooling
+        </a>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+
+        <form action="{{ url_for('search') }}" method="GET">
+
+            <input type="text"
+                   name="q"
+                   placeholder="Search Brake Pad, Engine Oil, Battery, Headlight..."
+                   value="{{ request.args.get('q', '') }}">
+
+            <button type="submit">🔍 Search</button>
+
+        </form>
+
+    </div>
+
+    <!-- AI RECOMMENDATION -->
+    {% if recommended_products and recommended_products|length > 0 %}
+
+    <div class="ai-box">
+
+        <h2 class="ai-title">🤖 AI Recommended Compatible Parts</h2>
+
+        <p>Based on the product you recently added to cart</p>
+
+        <div class="ai-grid">
+
+            {% for rec in recommended_products %}
+
+            <div class="ai-card">
+
+                <img src="{{ url_for('static', filename='images/' + rec.image_url) }}"
+                     alt="{{ rec.name }}">
+
+                <h4>{{ rec.name }}</h4>
+
+                <div class="ai-price">₹{{ rec.price }}</div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- PRODUCT SECTION -->
+    <h2>Available 50+ Spare Parts</h2>
+
+    {% if products %}
+
+    <div class="products">
+
+        {% for product in products %}
+
+        <div class="card">
+
+            <img src="{{ url_for('static', filename='images/' + product.image_url) }}"
+                 alt="{{ product.name }}">
+
+            <div class="card-content">
+
+                <div class="category-tag">
+                    {{ product.category }}
+                </div>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <div class="price">₹{{ product.price }}</div>
+
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+                   class="add-btn">
+                    Add to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        <h3>No products found</h3>
+
+        <p>Try another keyword or category.</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+```
+
+</body>
+</html>
